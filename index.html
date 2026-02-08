@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小胜利求职导航 · 温柔版</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --calm-blue: #E8F4F8;
+            --soft-green: #B8E6D3;
+            --warm-coral: #FFB5A7;
+            --gentle-purple: #E6E6FA;
+            --text-dark: #4A5568;
+            --text-light: #718096;
+            --success: #68D391;
+            --warning: #F6AD55;
+        }
+        
+        body {
+            font-family: 'Nunito', -apple-system, sans-serif;
+            background: linear-gradient(180deg, #F7FAFC 0%, #EDF2F7 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px 20px 100px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .logo {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .app-title {
+            font-size: 1.5em;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            color: var(--text-light);
+            font-size: 0.9em;
+        }
+        
+        .greeting-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--soft-green);
+        }
+        
+        .coach-name {
+            color: var(--soft-green);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        /* Progress Overview */
+        .progress-section {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        
+        .section-title {
+            font-size: 1.1em;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .progress-item {
+            background: var(--calm-blue);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .progress-number {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .progress-label {
+            font-size: 0.85em;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+        
+        .progress-bar-container {
+            margin-top: 20px;
+        }
+        
+        .progress-bar-item {
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+        
+        .progress-bar-track {
+            height: 10px;
+            background: #E2E8F0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--soft-green), var(--success));
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        /* Daily Tasks */
+        .task-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        
+        .task-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .task-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+        }
+        
+        .apply-task .task-icon { background: var(--calm-blue); }
+        .learn-task .task-icon { background: var(--gentle-purple); }
+        .rest-task .task-icon { background: var(--warm-coral); }
+        
+        .task-title h3 {
+            font-size: 1em;
+        }
+        
+        .task-title span {
+            font-size: 0.8em;
+            color: var(--text-light);
+        }
+        
+        .task-counter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .counter-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            background: var(--calm-blue);
+            transition: all 0.2s;
+        }
+        
+        .counter-btn:hover {
+            background: var(--soft-green);
+        }
+        
+        .counter-value {
+            font-size: 1.5em;
+            font-weight: 700;
+            min-width: 50px;
+            text-align: center;
+        }
+        
+        .complete-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--soft-green), var(--success));
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .complete-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(104,211,145,0.3);
+        }
+        
+        .complete-btn.completed {
+            background: linear-gradient(135deg, #95A5A6, #7F8C8D);
+        }
+        
+        /* Job Listings */
+        .job-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--soft-green);
+        }
+        
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+        
+        .job-title {
+            font-size: 1.1em;
+            color: var(--text-dark);
+        }
+        
+        .job-company {
+            font-size: 0.9em;
+            color: var(--text-light);
+        }
+        
+        .match-badge {
+            background: var(--soft-green);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        
+        .job-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+            font-size: 0.85em;
+            color: var(--text-light);
+        }
+        
+        .job-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .skill-tag {
+            background: var(--calm-blue);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+        }
+        
+        .job-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .job-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: var(--soft-green);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--calm-blue);
+            color: var(--text-dark);
+        }
+        
+        /* Mood Check */
+        .mood-section {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .mood-scale {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .mood-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px 10px;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .mood-option:hover, .mood-option.selected {
+            border-color: var(--soft-green);
+            background: rgba(184,230,211,0.2);
+        }
+        
+        .mood-emoji {
+            font-size: 1.5em;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .mood-label {
+            font-size: 0.75em;
+            color: var(--text-light);
+        }
+        
+        /* Encouragement Card */
+        .encouragement-card {
+            background: linear-gradient(135deg, var(--gentle-purple), var(--calm-blue));
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .encouragement-text {
+            font-style: italic;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+        
+        .encouragement-author {
+            text-align: right;
+            margin-top: 15px;
+            color: var(--text-light);
+            font-size: 0.9em;
+        }
+        
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: var(--calm-blue);
+        }
+        
+        .nav-icon {
+            font-size: 1.4em;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .nav-label {
+            font-size: 0.7em;
+            color: var(--text-light);
+        }
+        
+        /* Hidden pages */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Self-care mode */
+        .self-care-mode {
+            background: linear-gradient(135deg, var(--warm-coral), #FFDAB9);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .self-care-title {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        
+        .self-care-tips {
+            text-align: left;
+            background: rgba(255,255,255,0.5);
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+        
+        .self-care-tips li {
+            margin-bottom: 8px;
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <div id="home-page" class="page active">
+            <div class="header"
+3e
+                <div class="logo">🎯</div>
+                <h1 class="app-title">小胜利求职导航</h1>
+                <p class="subtitle">温柔版 · 我们一起慢慢来</p>
+                
+                <div class="greeting-card">
+                    <div class="coach-name">👋 嗨，小薇</div>
+                    <p id="greeting-text">求职是一段艰难的旅程，尤其是在这个时候。但你不是一个人走。我会帮你拆解目标、追踪进展、适时调整。今天，我们从整理你的技能清单开始吧。</p>
+                </div>
+            </div>
+            
+            <!-- 进度概览 -->
+            <div class="progress-section"
+                <h2 class="section-title">📊 求职进度</h2>
+                
+                <div class="progress-grid"
+                    <div class="progress-item"
+                        <div class="progress-number" id="apply-count">0</div>
+                        <div class="progress-label">已投递</div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-number" id="interview-count">0</div>
+                        <div class="progress-label">面试邀约</div>
+                    </div>
+                    <div class="progress-item"
+                        <div class="progress-number" id="skill-score">40</div>
+                        <div class="progress-label">技能掌握%</div>
+                    </div>
+                    <div class="progress-item"
+                        <div class="progress-number" id="day-count">1</div>
+                        <div class="progress-label">第几天</div>
+                    </div>
+                </div>
+                
+                <div class="progress-bar-container"
+                    <div class="progress-bar-item"
+                        <div class="progress-bar-header"
+                            <span>阶段进度</span>
+                            <span>基础重建 (第1-30天)</span>
+                        </div>
+                        <div class="progress-bar-track"
+                            <div class="progress-bar-fill" id="phase-progress" style="width: 3%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 鼓励卡片 -->
+            <div class="encouragement-card"
+                <p class="encouragement-text">"今天你又投递了简历，这需要很大的勇气和执行力。即使暂时没有反馈，这也是实实在在的进展。"</p>
+                <p class="encouragement-author">— 小胜利</p>
+            </div>
+            
+            <!-- 今日任务 -->
+            <div class="task-card apply-task"
+                <div class="task-header"
+                    <div class="task-icon">📨</div>
+                    <div class="task-title"
+                        <h3>投递简历</h3>
+                        <span>目标：3份</span>
+                    </div>
+                </div>
+                
+                <div class="task-counter"
+                    <button class="counter-btn" onclick="adjustCounter('apply', -1)">-</button>
+                    <span class="counter-value" id="apply-today">0</span>
+                    <button class="counter-btn" onclick="adjustCounter('apply', 1)">+</button>
+                    <span>/ 3</span>
+                </div>
+                
+                <button class="complete-btn" id="apply-complete" onclick="completeTask('apply')"
+                    >记录完成</button>
+            </div>
+            
+            <div class="task-card learn-task"
+                <div class="task-header"
+                    <div class="task-icon">📚</div>
+                    <div class="task-title"
+                        <h3>技能学习</h3>
+                        <span>目标：1小时</span>
+                    </div>
+                </div>
+                
+                <div class="task-counter"
+                    <button class="counter-btn" onclick="adjustCounter('learn', -0.5)">-</button>
+                    <span class="counter-value" id="learn-today">0</span>
+                    <button class="counter-btn" onclick="adjustCounter('learn', 0.5)">+</button>
+                    <span>小时</span>
+                </div>
+                
+                <button class="complete-btn" id="learn-complete" onclick="completeTask('learn')"
+                    >记录完成</button>
+            </div>
+            
+            <!-- 情绪检查 -->
+            <div class="mood-section"
+                <h2 class="section-title">💭 今天心情如何？（可选）</h2>
+                
+                <div class="mood-scale"
+                    <div class="mood-option" onclick="setMood(1)"
+                        <span class="mood-emoji">😔</span>
+                        <span class="mood-label">很低落</span>
+                    </div>
+                    <div class="mood-option" onclick="setMood(2)"
+                        <span class="mood-emoji">😕</span>
+                        <span class="mood-label">有点累</span>
+                    </div>
+                    <div class="mood-option" onclick="setMood(3)"
+                        <span class="mood-emoji">😐</span>
+                        <span class="mood-label">一般</span>
+                    </div>
+                    <div class="mood-option" onclick="setMood(4)"
+                        <span class="mood-emoji">🙂</span>
+                        <span class="mood-label">还不错</span>
+                    </div>
+                    <div class="mood-option" onclick="setMood(5)"
+                        <span class="mood-emoji">😊</span>
+                        <span class="mood-label">挺好</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 岗位页面 -->
+        <div id="jobs-page" class="page"
+            <div class="header" style="padding: 20px 0;"
+                <h2 class="section-title" style="margin-bottom: 0;">🎯 今日精选岗位</h2>
+            </div>
+            
+            <div class="job-card"
+                <div class="job-header"
+                    <div>
+                        <div class="job-title">全栈开发工程师</div>
+                        <div class="job-company">某互联网科技公司</div>
+                    </div>
+                    <span class="match-badge">75% 匹配</span>
+                </div>
+                
+                <div class="job-meta"
+                    <span>💰 25-35K</span>
+                    <span>📍 深圳</span>
+                    <span>🏠 混合办公</span>
+                </div>
+                
+                <div class="job-skills"
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">微服务</span>
+                </div>
+                
+                <div class="job-actions"
+                    <button class="job-btn btn-primary" onclick="applyJob(this)"㸞速投递</button>
+                    <button class="job-btn btn-secondary">查看详情</button>
+                </div>
+            </div>
+            
+            <div class="job-card"
+                <div class="job-header"
+                    <div>
+                        <div class="job-title">后端开发工程师</div>
+                        <div class="job-company">某金融科技公司</div>
+                    </div>
+                    <span class="match-badge" style="background: var(--warning);">65% 匹配</span>
+                </div>
+                
+                <div class="job-meta"
+                    <span>💰 28-40K</span>
+                    <span>📍 广州</span>
+                    <span>🏠 远程优先</span>
+                </div>
+                
+                <div class="job-skills"
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">Spring Boot</span>
+                    <span class="skill-tag">MySQL</span>
+                    <span class="skill-tag">Redis</span>
+                </div>
+                
+                <div class="job-actions"
+                    <button class="job-btn btn-primary" onclick="applyJob(this)">速递</button>
+                    <button class="job-btn btn-secondary">查看详情</button>
+                </div>
+            </div>
+            
+            <div class="job-card"
+                <div class="job-header"
+                    <div>
+                        <div class="job-title">AI工程师</div>
+                        <div class="job-company">某AI创业公司</div>
+                    </div>
+                    <span class="match-badge">70% 匹配</span>
+                </div>
+                
+                <div class="job-meta"
+                    <span>💰 30-45K</span>
+                    <span>📍 深圳</span>
+                    <span>🏠 灵活办公</span>
+                </div>
+                
+                <div class="job-skills"
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">PyTorch</span>
+                    <span class="skill-tag">机器学习</span>
+                    <span class="skill-tag">Docker</span>
+                </div>
+                
+                <div class="job-actions"
+                    <button class="job-btn btn-primary" onclick="applyJob(this)"㸞速投递</button>
+                    <button class="job-btn btn-secondary">查看详情</button>
+                </div>
+            </div>
+            
+            <div class="encouragement-card"
+                <p class="encouragement-text">"记得你的优势：扎实的CS基础 + 国际视野 + 中美双重背景。这些不会因为几次拒绝而消失。"</p>
+                <p class="encouragement-author">— 小胜利</p>
+            </div>
+        </div>
+        
+        <!-- 统计页面 -->
+        <div id="stats-page" class="page"
+            <div class="header" style="padding: 20px 0;"
+                <h2 class="section-title" style="margin-bottom: 0;">📈 数据分析</h2>
+            </div>
+            
+            <div class="progress-section"
+                <h3 class="section-title">本周趋势</h3>
+                
+                <div class="progress-bar-item"
+                    <div class="progress-bar-header"
+                        <span>投递量</span>
+                        <span>12份 (+3)</span>
+                    </div>
+                    <div class="progress-bar-track"
+                        <div class="progress-bar-fill" style="width: 40%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-bar-item"
+                    <div class="progress-bar-header"
+                        <span>技能学习时间</span>
+                        <span>5.5小时 (+1)</span>
+                    </div>
+                    <div class="progress-bar-track"
+                        <div class="progress-bar-fill" style="width: 55%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-bar-item"
+                    <div class="progress-bar-header"
+                        <span>信心指数</span>
+                        <span>35%</span>
+                    </div>
+                    <div class="progress-bar-track"
+                        <div class="progress-bar-fill" style="width: 35%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="progress-section"
+                <h3 class="section-title">🎯 目标距离</h3>
+                <p style="margin-bottom: 15px; color: var(--text-light);">距离3个月目标还有<strong>89天</strong></p>
+                
+                <div class="progress-bar-item"
+                    <div class="progress-bar-header"
+                        <span>预估按时达成可能性</span>
+                        <span>65%</span>
+                    </div>
+                    <div class="progress-bar-track"
+                        <div class="progress-bar-fill" style="width: 65%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="encouragement-card"
+                <p class="encouragement-text">"相比上周，你的投递量增加了3份，技能学习时间增加了1小时。这是实实在在的进展。"</p>
+                <p class="encouragement-author">— 小胜利</p>
+            </div>
+        </div>
+        
+        <!-- 设置页面 -->
+        <div id="settings-page" class="page"
+            <div class="header" style="padding: 20px 0;"
+                <h2 class="section-title" style="margin-bottom: 0;">⚙️ 设置</h2>
+            </div>
+            
+            <div class="progress-section"
+                <h3 class="section-title">🎯 求职偏好</h3>
+                
+                <div style="margin-bottom: 15px;"
+                    <p style="font-weight: 600; margin-bottom: 5px;">期望薪资</p>
+                    <p style="color: var(--text-light);">20-35K</p>
+                </div>
+                
+                <div style="margin-bottom: 15px;"
+                    <p style="font-weight: 600; margin-bottom: 5px;">目标城市</p>
+                    <p style="color: var(--text-light);">深圳、广州、东莞、佛山</p>
+                </div>
+                
+                <div style="margin-bottom: 15px;"
+                    <p style="font-weight: 600; margin-bottom: 5px;">工作方式</p>
+                    <p style="color: var(--text-light);">远程/混合优先</p>
+                </div>
+            </div>
+            
+            <div class="progress-section"
+                <h3 class="section-title">🔔 提醒设置</h3>
+                
+                <div style="margin-bottom: 15px;"
+                    <p>✅ 每日岗位推送（12:00）</p>
+                    <p>✅ 情绪检查（12:05）</p>
+                    <p>✅ 晚间鼓励（21:00）</p>
+                    <p>✅ 每周计划（周一 9:00）</p>
+                    <p>✅ 简历优化（周日 20:00）</p>
+                </div>
+            </div>
+            
+            <div class="encouragement-card"
+                <p class="encouragement-text">"你的设置已保存。记住，求职是马拉松，不是短跑。允许自己按自己的节奏前进。"</p>
+                <p class="encouragement-author">— 小胜利</p>
+            </div>
+        </div>
+    </div>
+    
+    
+    <!-- 底部导航 -->
+    <div class="bottom-nav"
+        <div class="nav-item active" onclick="showPage('home-page', this)"
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">首页</span>
+        </div>
+        <div class="nav-item" onclick="showPage('jobs-page', this)"
+            <span class="nav-icon">🎯</span>
+            <span class="nav-label">岗位</span>
+        </div>
+        <div class="nav-item" onclick="showPage('stats-page', this)"
+            <span class="nav-icon">📈</span>
+            <span class="nav-label">数据</span>
+        </div>
+        <div class="nav-item" onclick="showPage('settings-page', this)"
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-label">设置</span>
+        </div>
+    </div>
+    
+    
+    <script>
+        // 数据存储
+        let userData = JSON.parse(localStorage.getItem('jobNavigatorData') || '{}');
+        let today = new Date().toISOString().split('T')[0];
+        
+        // 初始化
+        if (!userData.applications) userData.applications = [];
+        if (!userData.dailyTasks) userData.dailyTasks = {};
+        if (!userData.mood) userData.mood = {};
+        if (!userData.startDate) userData.startDate = today;
+        
+        // 页面切换
+        function showPage(pageId, navItem) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            if (navItem) navItem.classList.add('active');
+        }
+        
+        // 调整计数器
+        function adjustCounter(type, delta) {
+            const el = document.getElementById(`${type}-today`);
+            let current = parseFloat(el.textContent) || 0;
+            current = Math.max(0, current + delta);
+            el.textContent = current;
+        }
+        
+        // 完成任务
+        function completeTask(type) {
+            if (!userData.dailyTasks[today]) userData.dailyTasks[today] = {};
+            userData.dailyTasks[today][type] = true;
+            
+            // 更新总投递数
+            if (type === 'apply') {
+                const count = parseInt(document.getElementById('apply-today').textContent) || 0;
+                userData.totalApply = (userData.totalApply || 0) + count;
+                document.getElementById('apply-count').textContent = userData.totalApply;
+            }
+            
+            saveData();
+            
+            // 更新按钮状态
+            const btn = document.getElementById(`${type}-complete`);
+            btn.textContent = '已完成 ✓';
+            btn.classList.add('completed');
+            btn.disabled = true;
+            
+            // 显示鼓励
+            const encouragements = [
+                "很好，又完成了一项任务。",
+                "一步一步来，你在前进。",
+                "记录下来了，这是实实在在的进展。"
+            ];
+            alert(encouragements[Math.floor(Math.random() * encouragements.length)]);
+        }
+        
+        // 设置心情
+        function setMood(score) {
+            userData.mood[today] = score;
+            saveData();
+            
+            document.querySelectorAll('.mood-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            event.target.closest('.mood-option').classList.add('selected');
+            
+            // 低心情时显示自我关怀提示
+            if (score <= 2) {
+                showSelfCareMode();
+            }
+        }
+        
+        // 显示自我关怀模式
+        function showSelfCareMode() {
+            const greeting = document.getElementById('greeting-text');
+            greeting.innerHTML = `
+                <div class="self-care-mode">
+                    <div class="self-care-title">💝 今天好像有些疲惫</div>
+                    <p>我们调整一下节奏：</p>
+                    <ul class="self-care-tips">
+                        <li>1️⃣ 只投递1份最匹配的简历</li>
+                        <li>2️⃣ 学习改为'听15分钟技术播客'</li>
+                        <li>3️⃣ 晚上给自己一个小奖励</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-size: 0.9em;">记住：求职是马拉松，允许自己慢下来。</p>
+                </div>
+            `;
+        }
+        
+        // 投递岗位
+        function applyJob(btn) {
+            btn.textContent = '已投递 ✓';
+            btn.disabled = true;
+            btn.style.background = '#95A5A6';
+            
+            // 增加投递计数
+            const currentCount = parseInt(document.getElementById('apply-today').textContent) || 0;
+            document.getElementById('apply-today').textContent = currentCount + 1;
+            
+            // 记录投递
+            userData.applications.push({
+                date: today,
+                time: new Date().toLocaleTimeString()
+            });
+            saveData();
+        }
+        
+        // 保存数据
+        function saveData() {
+            localStorage.setItem('jobNavigatorData', JSON.stringify(userData));
+        }
+        
+        // 初始化显示
+        function init() {
+            // 显示总投递数
+            document.getElementById('apply-count').textContent = userData.totalApply || 0;
+            
+            // 计算第几天
+            const start = new Date(userData.startDate);
+            const now = new Date();
+            const days = Math.floor((now - start) / (1000 * 60 * 60 * 24)) + 1;
+            document.getElementById('day-count').textContent = days;
+            
+            // 检查今日任务状态
+            const todayTasks = userData.dailyTasks[today] || {};
+            ['apply', 'learn'].forEach(type => {
+                if (todayTasks[type]) {
+                    const btn = document.getElementById(`${type}-complete`);
+                    btn.textContent = '已完成 ✓';
+                    btn.classList.add('completed');
+                    btn.disabled = true;
+                }
+            });
+        }
+        
+        // 页面加载时初始化
+        init();
+    </script>
+</body>
+</html>
